@@ -1,0 +1,78 @@
+
+  body {
+    background: #f4f6fb;
+    font-family: system-ui, sans-serif;
+  }
+  
+  /* Page background */
+  .page-bg {
+    min-height: 100vh;
+  }
+  
+  /* Cards */
+  .card {
+    border-radius: 12px;
+    border: none;
+  }
+  
+  /* Skill badges */
+  .skill-badge {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  
+  /* Buttons */
+  .btn-primary {
+    background: #2563eb;
+    border: none;
+  }
+  
+  .btn-primary:hover {
+    background: #1d4ed8;
+  }
+
+  /* HERO */
+.hero-section {
+    height: 85vh;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+  }
+  
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+  }
+  
+  /* Feature cards */
+  .card {
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.2s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-6px);
+  }
+
+  .login-page{
+    height:100vh;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+  }
+  
+  .login-card{
+    width:380px;
+    border-radius:12px;
+    border:none;
+  }
+  
+  .login-card .form-control{
+    border-radius:8px;
+  }
+  
+  .login-card .btn-primary{
+    background:#2563eb;
+    border:none;
+  }
+  
+  .login-card .btn-primary:hover{
+    background:#1d4ed8;
+  }

@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function Login() {
+
+  const router = useRouter();
+
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -20,43 +25,67 @@ export default function Login() {
 
     console.log("Login Data:", form);
 
-    // Later we will connect backend API
+    // redirect after login
+    router.push("/recruiters");
   };
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-100">
+    <div className="login-page d-flex align-items-center justify-content-center">
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-xl shadow-md w-96"
-      >
-        <h2 className="text-2xl font-bold mb-6 text-center">
-          Login
-        </h2>
+      <div className="card login-card shadow-lg">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          className="w-full border p-2 mb-4 rounded"
-          onChange={handleChange}
-        />
+        <div className="card-body p-4">
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          className="w-full border p-2 mb-4 rounded"
-          onChange={handleChange}
-        />
+          <h3 className="text-center fw-bold mb-4">
+            Welcome Back
+          </h3>
 
-        <button
-          className="w-full bg-black text-white py-2 rounded"
-        >
-          Login
-        </button>
+          <form onSubmit={handleSubmit}>
 
-      </form>
+            <div className="mb-3">
+              <label className="form-label">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                className="form-control"
+                placeholder="Enter your email"
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="form-label">
+                Password
+              </label>
+              <input
+                type="password"
+                name="password"
+                className="form-control"
+                placeholder="Enter password"
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <button type="submit" className="btn btn-primary w-100 mb-3">
+              Login
+            </button>
+
+          </form>
+
+          <p className="text-center text-muted small">
+            Don't have an account?{" "}
+            <Link href="/signup">
+              Register
+            </Link>
+          </p>
+
+        </div>
+
+      </div>
 
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function SignupPage() {
   const [form, setForm] = useState({
@@ -19,56 +20,87 @@ export default function SignupPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(form);
+    console.log("Signup Data:", form);
   };
 
   return (
-    <div className="flex justify-center items-center h-screen bg-gray-100">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-xl shadow-md w-96"
-      >
-        <h2 className="text-2xl font-bold mb-6 text-center">
-          Create Account
-        </h2>
+    <div className="signup-page d-flex align-items-center justify-content-center">
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Full Name"
-          className="w-full border p-2 mb-4 rounded"
-          onChange={handleChange}
-        />
+      <div className="card signup-card shadow-lg">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          className="w-full border p-2 mb-4 rounded"
-          onChange={handleChange}
-        />
+        <div className="card-body p-4">
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          className="w-full border p-2 mb-4 rounded"
-          onChange={handleChange}
-        />
+          <h3 className="text-center fw-bold mb-4">
+            Create Your Account
+          </h3>
 
-        <select
-          name="role"
-          className="w-full border p-2 mb-4 rounded"
-          onChange={handleChange}
-        >
-          <option value="candidate">Candidate</option>
-          <option value="recruiter">Recruiter</option>
-        </select>
+          <form onSubmit={handleSubmit}>
 
-        <button className="w-full bg-blue-600 text-white py-2 rounded">
-          Sign Up
-        </button>
-      </form>
+            <div className="mb-3">
+              <label className="form-label">Full Name</label>
+              <input
+                type="text"
+                name="name"
+                className="form-control"
+                placeholder="Enter your full name"
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="mb-3">
+              <label className="form-label">Email</label>
+              <input
+                type="email"
+                name="email"
+                className="form-control"
+                placeholder="Enter your email"
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="mb-3">
+              <label className="form-label">Password</label>
+              <input
+                type="password"
+                name="password"
+                className="form-control"
+                placeholder="Create password"
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="form-label">Account Type</label>
+              <select
+                name="role"
+                className="form-select"
+                onChange={handleChange}
+              >
+                <option value="candidate">Candidate</option>
+                <option value="recruiter">Recruiter</option>
+              </select>
+            </div>
+
+            <button className="btn btn-primary w-100 mb-3">
+              Sign Up
+            </button>
+
+          </form>
+
+          <p className="text-center text-muted small">
+            Already have an account?{" "}
+            <Link href="/login">
+              Login
+            </Link>
+          </p>
+
+        </div>
+
+      </div>
+
     </div>
   );
 }
